@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahan Ajar - Self Introduction</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+        body{background-color:#f0f4f8;color:#333;}
+
+        /* ===== SIDEBAR ===== */
+        .sidebar{width:280px;background:linear-gradient(135deg,#4A90E2,#50E3C2);color:#fff;padding:20px 0;box-shadow:2px 0 10px rgba(0,0,0,.1);position:fixed;height:100vh;overflow-y:auto;z-index:200;}
+        .sidebar-header{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:20px;}
+        .sidebar-header h2{font-size:1.5rem;font-weight:600;margin-bottom:5px;}
+        .sidebar-header p{font-size:.9rem;opacity:.8;}
+        .menu-item{padding:15px 20px;cursor:pointer;transition:all .3s;display:flex;align-items:center;position:relative;}
+        .menu-item:hover{background:rgba(255,255,255,.15);}
+        .menu-item.active{background:rgba(255,255,255,.25);}
+        .menu-item i{margin-right:15px;font-size:1.2rem;}
+        .menu-item.active::before{content:'';position:absolute;left:0;top:0;height:100%;width:5px;background:#fff;}
+
+        /* ===== MAIN WRAPPER ===== */
+        .main-wrapper{margin-left:280px;min-height:100vh;}
+
+        /* ===== VIEW SYSTEM ===== */
+        .view{display:none;animation:viewIn .45s ease both;}
+        .view.active{display:block;}
+        @keyframes viewIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+        /* ===== LANDING PAGE ===== */
+        .lp-hero{min-height:100vh;background:linear-gradient(135deg,#1a2980 0%,#26d0ce 50%,#50E3C2 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:60px 50px 80px;}
+        .lp-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+        .lp-shapes span{position:absolute;border-radius:50%;background:#fff;opacity:.08;}
+        .lp-shapes span:nth-child(1){width:500px;height:500px;top:-150px;right:-100px;animation:hf 20s ease-in-out infinite;}
+        .lp-shapes span:nth-child(2){width:350px;height:350px;bottom:-100px;left:-80px;animation:hf 15s ease-in-out infinite reverse;}
+        .lp-shapes span:nth-child(3){width:200px;height:200px;top:40%;left:60%;animation:hf 18s ease-in-out infinite 2s;}
+        .lp-shapes span:nth-child(4){width:120px;height:120px;top:20%;left:15%;animation:hf 12s ease-in-out infinite 1s;}
+        .lp-shapes span:nth-child(5){width:80px;height:80px;bottom:20%;right:20%;animation:hf 14s ease-in-out infinite 3s;}
+        @keyframes hf{0%,100%{transform:translate(0,0) scale(1);}25%{transform:translate(30px,-40px) scale(1.05);}50%{transform:translate(-20px,20px) scale(.95);}75%{transform:translate(15px,30px) scale(1.02);}}
+        .lp-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+        .lp-hero-inner{position:relative;z-index:2;display:flex;align-items:center;gap:60px;max-width:1100px;width:100%;}
+        .lp-hero-text{flex:1;color:#fff;}
+        .lp-greet{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:8px 18px;border-radius:30px;font-size:.9rem;margin-bottom:20px;animation:fsu .8s ease forwards;opacity:0;}
+        .lp-hero-text h1{font-size:2.8rem;font-weight:800;line-height:1.2;margin-bottom:15px;animation:fsu .8s ease .15s forwards;opacity:0;}
+        .lp-hero-text h1 em{font-style:normal;background:linear-gradient(135deg,#ffd54f,#ffab40);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+        .lp-hero-text p{font-size:1.1rem;opacity:.9;line-height:1.7;margin-bottom:25px;max-width:500px;animation:fsu .8s ease .3s forwards;opacity:0;}
+        .lp-meta{display:flex;gap:25px;margin-bottom:30px;animation:fsu .8s ease .45s forwards;opacity:0;}
+        .lp-meta-item{display:flex;align-items:center;gap:8px;font-size:.9rem;opacity:.85;}
+        .lp-meta-item i{color:#50E3C2;}
+        .lp-btns{display:flex;gap:15px;flex-wrap:wrap;animation:fsu .8s ease .6s forwards;opacity:0;}
+        .lp-btn-p{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1a2980;border:none;padding:14px 28px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:0 8px 25px rgba(0,0,0,.15);font-family:inherit;}
+        .lp-btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(0,0,0,.2);}
+        .lp-btn-s{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.3);padding:14px 28px;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit;}
+        .lp-btn-s:hover{background:rgba(255,255,255,.25);transform:translateY(-3px);}
+        .lp-visual{flex:0 0 380px;position:relative;animation:fsl 1s ease .3s forwards;opacity:0;}
+        @keyframes fsu{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+        @keyframes fsl{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+        .lp-card{background:rgba(255,255,255,.15);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:28px;color:#fff;}
+        .lp-card-hd{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+        .lp-card-hd .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ffd54f,#ffab40);display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+        .lp-card-hd .inf h4{font-size:1rem;font-weight:600;}
+        .lp-card-hd .inf span{font-size:.8rem;opacity:.7;}
+        .lp-card p{font-size:.92rem;line-height:1.7;opacity:.9;}
+        .lp-card p strong{color:#ffd54f;}
+        .lp-tag{position:absolute;background:#fff;color:#333;padding:9px 14px;border-radius:12px;font-size:.8rem;font-weight:600;box-shadow:0 8px 25px rgba(0,0,0,.12);display:flex;align-items:center;gap:8px;animation:tf 4s ease-in-out infinite;}
+        .lp-tag.t1{top:-12px;right:-15px;}
+        .lp-tag.t2{bottom:-12px;left:-15px;animation-delay:1.5s;}
+        .lp-tag.t3{bottom:35px;right:-25px;animation-delay:3s;}
+        .lp-tag .ti{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;}
+        @keyframes tf{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+        /* Overview */
+        .lp-ov{padding:80px 50px;background:#fff;}
+        .lp-sh{text-align:center;max-width:620px;margin:0 auto 55px;}
+        .lp-badge{display:inline-flex;align-items:center;gap:8px;background:#e9f7fe;color:#4A90E2;padding:6px 18px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:15px;}
+        .lp-sh h2{font-size:2rem;font-weight:700;color:#1a2980;margin-bottom:12px;line-height:1.3;}
+        .lp-sh p{color:#666;font-size:1rem;line-height:1.7;}
+        .lp-ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto;}
+        .lp-ov-card{background:#f8f9fa;border-radius:16px;padding:28px;transition:all .4s;position:relative;overflow:hidden;}
+        .lp-ov-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;transition:height .4s;}
+        .lp-ov-card:nth-child(1)::before{background:linear-gradient(90deg,#4A90E2,#50E3C2);}
+        .lp-ov-card:nth-child(2)::before{background:linear-gradient(90deg,#ffc107,#ff9800);}
+        .lp-ov-card:nth-child(3)::before{background:linear-gradient(90deg,#e91e63,#9c27b0);}
+        .lp-ov-card:nth-child(4)::before{background:linear-gradient(90deg,#4caf50,#00bcd4);}
+        .lp-ov-card:nth-child(5)::before{background:linear-gradient(90deg,#ff5722,#e91e63);}
+        .lp-ov-card:nth-child(6)::before{background:linear-gradient(90deg,#3f51b5,#2196f3);}
+        .lp-ov-card:hover{transform:translateY(-8px);box-shadow:0 15px 40px rgba(0,0,0,.1);}
+        .lp-ov-card:hover::before{height:6px;}
+        .lp-ov-card .oi{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;margin-bottom:16px;}
+        .lp-ov-card:nth-child(1) .oi{background:linear-gradient(135deg,#4A90E2,#50E3C2);}
+        .lp-ov-card:nth-child(2) .oi{background:linear-gradient(135deg,#ffc107,#ff9800);}
+        .lp-ov-card:nth-child(3) .oi{background:linear-gradient(135deg,#e91e63,#9c27b0);}
+        .lp-ov-card:nth-child(4) .oi{background:linear-gradient(135deg,#4caf50,#00bcd4);}
+        .lp-ov-card:nth-child(5) .oi{background:linear-gradient(135deg,#ff5722,#e91e63);}
+        .lp-ov-card:nth-child(6) .oi{background:linear-gradient(135deg,#3f51b5,#2196f3);}
+        .lp-ov-card h3{font-size:1.05rem;font-weight:700;color:#1a2980;margin-bottom:8px;}
+        .lp-ov-card p{font-size:.88rem;color:#666;line-height:1.6;}
+
+        /* Path */
+        .lp-path{padding:80px 50px;background:linear-gradient(135deg,#1a2980,#26d0ce);position:relative;overflow:hidden;}
+        .lp-path::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+        .lp-path .lp-sh h2{color:#fff;}
+        .lp-path .lp-sh p{color:rgba(255,255,255,.8);}
+        .lp-path .lp-badge{background:rgba(255,255,255,.15);color:#fff;}
+        .lp-steps{display:flex;max-width:950px;margin:0 auto;position:relative;z-index:1;}
+        .lp-step{flex:1;text-align:center;padding:0 12px;position:relative;}
+        .lp-step::after{content:'';position:absolute;top:29px;right:-50%;width:100%;height:2px;background:rgba(255,255,255,.2);}
+        .lp-step:last-child::after{display:none;}
+        .lp-step .sc{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.2rem;color:#fff;position:relative;z-index:1;transition:all .3s;}
+        .lp-step:hover .sc{background:rgba(255,255,255,.3);transform:scale(1.1);}
+        .lp-step h4{color:#fff;font-size:.92rem;font-weight:600;margin-bottom:5px;}
+        .lp-step p{color:rgba(255,255,255,.7);font-size:.8rem;line-height:1.5;}
+
+        /* CTA */
+        .lp-cta{padding:70px 50px;background:#fff;text-align:center;}
+        .lp-cta-box{max-width:680px;margin:0 auto;background:linear-gradient(135deg,#4A90E2,#50E3C2);border-radius:24px;padding:45px 40px;color:#fff;position:relative;overflow:hidden;}
+        .lp-cta-box::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;background:rgba(255,255,255,.1);border-radius:50%;}
+        .lp-cta-box::after{content:'';position:absolute;bottom:-40px;left:-40px;width:120px;height:120px;background:rgba(255,255,255,.08);border-radius:50%;}
+        .lp-cta-box h2{font-size:1.7rem;font-weight:700;margin-bottom:12px;position:relative;z-index:1;}
+        .lp-cta-box p{opacity:.9;margin-bottom:28px;font-size:1rem;position:relative;z-index:1;}
+        .lp-cta-box .lp-btn-p{position:relative;z-index:1;}
+        .lp-footer{padding:22px 50px;background:#1a2980;text-align:center;color:rgba(255,255,255,.6);font-size:.85rem;}
+        .lp-footer strong{color:#fff;}
+
+        @media(max-width:900px){
+            .lp-hero-inner{flex-direction:column;text-align:center;gap:35px;}
+            .lp-hero-text h1{font-size:2rem;}
+            .lp-hero-text p{margin:0 auto;}
+            .lp-meta{justify-content:center;flex-wrap:wrap;}
+            .lp-btns{justify-content:center;}
+            .lp-visual{flex:none;width:100%;max-width:380px;}
+            .lp-tag.t3{display:none;}
+            .lp-ov-grid{grid-template-columns:1fr;max-width:450px;}
+            .lp-steps{flex-direction:column;gap:22px;}
+            .lp-step::after{display:none;}
+            .lp-hero,.lp-ov,.lp-path,.lp-cta{padding-left:25px;padding-right:25px;}
+        }
+
+        /* ===== APP SECTIONS ===== */
+        .app-view{padding:30px;}
+        .content-section{display:none;animation:viewIn .45s ease both;}
+        .content-section.active{display:block;}
+
+        .card{background:#fff;border-radius:12px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,.05);transition:transform .3s;}
+        .card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,.1);}
+        .home-header{background:linear-gradient(135deg,#4A90E2,#50E3C2);color:#fff;border-radius:12px;padding:30px;margin-bottom:25px;text-align:center;position:relative;overflow:hidden;}
+        .home-header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 70%);animation:rot 20s linear infinite;}
+        @keyframes rot{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+        .home-header h1{font-size:2.5rem;font-weight:700;margin-bottom:10px;position:relative;z-index:1;}
+        .home-header p{font-size:1.1rem;position:relative;z-index:1;}
+        .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:25px;}
+        .info-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.05);display:flex;align-items:center;transition:transform .3s;}
+        .info-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,.1);}
+        .info-card i{font-size:2rem;margin-right:15px;color:#4A90E2;}
+        .info-card h3{font-size:.9rem;color:#666;margin-bottom:5px;}
+        .info-card p{font-size:1.1rem;font-weight:600;color:#333;}
+        .obj-list{list-style:none;padding:0;}
+        .obj-list li{padding:15px;margin-bottom:10px;background:#f8f9fa;border-radius:8px;display:flex;align-items:flex-start;transition:transform .3s;}
+        .obj-list li:hover{transform:translateX(5px);background:#e9f7fe;}
+        .obj-list li i{color:#4A90E2;margin-right:15px;margin-top:5px;}
+        .mat-sec{margin-bottom:30px;}
+        .mat-sec h3{font-size:1.5rem;color:#4A90E2;margin-bottom:15px;border-bottom:2px solid #e9f7fe;padding-bottom:10px;}
+        .mat-content{line-height:1.8;}
+        .mat-img{width:100%;border-radius:10px;margin:15px 0;box-shadow:0 4px 10px rgba(0,0,0,.1);}
+        .hl-box{background:#e9f7fe;border-left:5px solid #4A90E2;padding:15px;margin:15px 0;border-radius:0 8px 8px 0;}
+        .ex-box{background:#fff8e1;border-left:5px solid #ffc107;padding:15px;margin:15px 0;border-radius:0 8px 8px 0;}
+        .gn-box{background:#e8f5e9;border-left:5px solid #4caf50;padding:15px;margin:15px 0;border-radius:0 8px 8px 0;}
+        .ref-card{background:#fff;border-radius:12px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,.05);}
+        .ref-q{margin-bottom:20px;}
+        .ref-q h4{color:#4A90E2;margin-bottom:10px;}
+        .ref-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;resize:vertical;min-height:100px;font-family:inherit;}
+        .ref-input:focus{outline:none;border-color:#4A90E2;box-shadow:0 0 0 3px rgba(74,144,226,.2);}
+        .asq{margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid #eee;}
+        .qn{display:inline-block;background:#4A90E2;color:#fff;width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;margin-right:10px;font-weight:600;}
+        .qt{margin-bottom:15px;font-weight:500;}
+        .opts{margin-left:40px;}
+        .opt{display:flex;align-items:center;margin-bottom:10px;padding:10px;border-radius:8px;transition:background .3s;cursor:pointer;}
+        .opt:hover{background:#f8f9fa;}
+        .opt input{margin-right:10px;accent-color:#4A90E2;}
+        .sbtn{background:#4A90E2;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit;}
+        .sbtn:hover{background:#3a7bc8;transform:translateY(-2px);}
+        .rbox{display:none;margin-top:20px;padding:20px;background:#e9f7fe;border-radius:12px;text-align:center;}
+        .rbox h3{color:#4A90E2;margin-bottom:10px;}
+        .rscore{font-size:2rem;font-weight:700;color:#4A90E2;margin-bottom:10px;}
+        .mobile-menu-btn{display:none;position:fixed;top:20px;left:20px;z-index:300;background:#4A90E2;color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2);}
+        @media(max-width:768px){
+            .sidebar{transform:translateX(-100%);transition:transform .3s;}
+            .sidebar.open{transform:translateX(0);}
+            .main-wrapper{margin-left:0;}
+            .mobile-menu-btn{display:block;}
+            .home-header h1{font-size:1.8rem;}
+            .info-grid{grid-template-columns:1fr;}
+            .sc-grid{grid-template-columns:1fr !important;}
+        }
+        .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;}
+        .overlay.show{display:block;}
+        .vid-c{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:20px 0;box-shadow:0 8px 30px rgba(0,0,0,.12);background:#000;}
+        .vid-c iframe{position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:12px;}
+        .vid-t{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:600;color:#333;}
+        .vid-t i{color:#e91e63;font-size:1.2rem;}
+        .gt{width:100%;border-collapse:collapse;margin:15px 0;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+        .gt thead th{background:linear-gradient(135deg,#4A90E2,#50E3C2);color:#fff;padding:12px 15px;text-align:left;font-weight:600;}
+        .gt tbody td{padding:10px 15px;border-bottom:1px solid #eee;}
+        .gt tbody tr:nth-child(even){background:#f8f9fa;}
+        .gt tbody tr:hover{background:#e9f7fe;}
+        .particles{position:absolute;inset:0;overflow:hidden;z-index:0;}
+        .ptc{position:absolute;background:rgba(255,255,255,.15);border-radius:50%;animation:flt 15s infinite ease-in-out;}
+        @keyframes flt{0%,100%{transform:translateY(0) translateX(0);opacity:.15;}25%{transform:translateY(-30px) translateX(20px);opacity:.3;}50%{transform:translateY(-15px) translateX(-15px);opacity:.15;}75%{transform:translateY(-40px) translateX(10px);opacity:.25;}}
+        .toast{position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#4A90E2,#50E3C2);color:#fff;padding:15px 25px;border-radius:10px;box-shadow:0 8px 25px rgba(74,144,226,.3);display:flex;align-items:center;gap:10px;transform:translateY(100px);opacity:0;transition:all .4s;z-index:99999;}
+        .toast.show{transform:translateY(0);opacity:1;}
+        .opt.correct{background:#e8f5e9 !important;border:1px solid #4caf50;border-radius:8px;}
+        .opt.wrong{background:#ffebee !important;border:1px solid #f44336;border-radius:8px;}
+        .opt.correct-answer{background:#e8f5e9 !important;border:1px solid #4caf50;border-radius:8px;}
+
+        /* Apersepsi */
+        .ap-wrap{background:linear-gradient(135deg,#667eea,#764ba2);border-radius:16px;padding:30px;margin-bottom:30px;color:#fff;position:relative;overflow:hidden;}
+        .ap-wrap::before{content:'';position:absolute;top:-80px;right:-80px;width:200px;height:200px;background:rgba(255,255,255,.08);border-radius:50%;}
+        .ap-wrap::after{content:'';position:absolute;bottom:-60px;left:-60px;width:160px;height:160px;background:rgba(255,255,255,.06);border-radius:50%;}
+        .ap-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:6px 16px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:15px;}
+        .ap-wrap h2{font-size:1.8rem;font-weight:700;margin-bottom:8px;position:relative;z-index:1;}
+        .ap-wrap>p{opacity:.9;margin-bottom:25px;position:relative;z-index:1;line-height:1.7;}
+        .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:25px;position:relative;z-index:1;}
+        .sc-card{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:20px;transition:all .3s;cursor:pointer;position:relative;}
+        .sc-card:hover{background:rgba(255,255,255,.25);transform:translateY(-3px);}
+        .sc-card.sel{background:rgba(255,255,255,.3);border-color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+        .sc-card .sc-ico{font-size:2rem;margin-bottom:10px;}
+        .sc-card h4{font-size:1rem;font-weight:600;margin-bottom:5px;}
+        .sc-card p{font-size:.85rem;opacity:.85;line-height:1.5;}
+        .sc-card .ck{position:absolute;top:12px;right:12px;width:24px;height:24px;background:#4caf50;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:.75rem;}
+        .sc-card.sel .ck{display:flex;}
+        .ap-qbox{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:20px;margin-bottom:20px;position:relative;z-index:1;}
+        .ap-qbox h4{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:1rem;}
+        .ap-qbox h4 i{color:#ffd54f;}
+        .ap-qopt{display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:8px;cursor:pointer;transition:all .3s;font-size:.95rem;}
+        .ap-qopt:hover{background:rgba(255,255,255,.2);}
+        .ap-qopt.sel{background:rgba(255,255,255,.3);border-color:#fff;}
+        .ap-qopt .qr{width:18px;height:18px;border:2px solid rgba(255,255,255,.5);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+        .ap-qopt.sel .qr{border-color:#fff;background:#fff;}
+        .ap-qopt.sel .qr::after{content:'';width:8px;height:8px;background:#764ba2;border-radius:50%;}
+        .ap-qopt.qc{background:rgba(76,175,80,.35)!important;border-color:#4caf50!important;}
+        .ap-qopt.qw{background:rgba(244,67,54,.35)!important;border-color:#f44336!important;}
+        .ap-ta{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:.95rem;resize:vertical;min-height:80px;}
+        .ap-ta::placeholder{color:rgba(255,255,255,.5);}
+        .ap-ta:focus{outline:none;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.15);}
+        .ap-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#764ba2;border:none;padding:12px 28px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;position:relative;z-index:1;font-family:inherit;}
+        .ap-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2);}
+        .ap-rev{display:none;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:20px;margin-top:20px;position:relative;z-index:1;animation:viewIn .5s ease;}
+        .ap-rev.show{display:block;}
+        .ap-rev h4{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#ffd54f;}
+        .ap-rev p{line-height:1.8;opacity:.95;}
+        .ap-div{display:flex;align-items:center;gap:15px;margin:30px 0;position:relative;z-index:1;}
+        .ap-div::before,.ap-div::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.25);}
+        .ap-div span{font-weight:600;font-size:.9rem;opacity:.8;white-space:nowrap;}
+    </style>
+</head>
+<body>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-graduation-cap"></i> Self Introduction</h2>
+            <p>Bahan Ajar Bahasa Inggris</p>
+        </div>
+        <div class="menu-item active" data-section="landing"><i class="fas fa-door-open"></i><span>Landing Page</span></div>
+        <div class="menu-item" data-section="home"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="menu-item" data-section="objectives"><i class="fas fa-bullseye"></i><span>Tujuan Pembelajaran</span></div>
+        <div class="menu-item" data-section="material"><i class="fas fa-book-open"></i><span>Materi Pembelajaran</span></div>
+        <div class="menu-item" data-section="reflection"><i class="fas fa-clipboard-check"></i><span>Refleksi Pembelajaran</span></div>
+        <div class="menu-item" data-section="assessment"><i class="fas fa-tasks"></i><span>Asesmen</span></div>
+    </div>
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+
+        <!-- ========== VIEW: LANDING ========== -->
+        <div class="view active" id="viewLanding">
+            <section class="lp-hero">
+                <div class="lp-shapes"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="lp-grid-bg"></div>
+                <div class="lp-hero-inner">
+                    <div class="lp-hero-text">
+                        <div class="lp-greet"><i class="fas fa-hand-sparkles"></i> Selamat Datang, Siswa/i SMA OKE!</div>
+                        <h1>Belajar <em>Self Introduction</em> dengan Mudah dan Menyenangkan</h1>
+                        <p>Pelajari cara memperkenalkan diri dalam bahasa Inggris secara percaya diri. Dari ungkapan sapaan, struktur kalimat, hingga penggunaan pronoun dan to be yang tepat.</p>
+                        <div class="lp-meta">
+                            <div class="lp-meta-item"><i class="fas fa-clock"></i><span>2 x 45 Menit</span></div>
+                            <div class="lp-meta-item"><i class="fas fa-layer-group"></i><span>Semester 1</span></div>
+                            <div class="lp-meta-item"><i class="fas fa-signal"></i><span>Pemula</span></div>
+                        </div>
+                        <div class="lp-btns">
+                            <button class="lp-btn-p" id="btnStartLearn"><i class="fas fa-rocket"></i> Mulai Belajar Sekarang</button>
+                            <button class="lp-btn-s" id="btnSeeOverview"><i class="fas fa-eye"></i> Lihat Gambaran Materi</button>
+                        </div>
+                    </div>
+                    <div class="lp-visual">
+                        <div class="lp-card">
+                            <div class="lp-card-hd"><div class="av">&#x1F468;&#x200D;&#x1F393;</div><div class="inf"><h4>Ahmad Fauzi</h4><span>Siswa Kelas X SMA OKE</span></div></div>
+                            <p>"Good morning, everyone! <strong>My name is</strong> Ahmad Fauzi. <strong>I am</strong> 16 years old. <strong>I am</strong> from Bandung. <strong>My hobby</strong> is playing football. Nice to meet you!"</p>
+                        </div>
+                        <div class="lp-tag t1"><div class="ti" style="background:linear-gradient(135deg,#4caf50,#00bcd4);"><i class="fas fa-check"></i></div>Struktur Tepat</div>
+                        <div class="lp-tag t2"><div class="ti" style="background:linear-gradient(135deg,#ffc107,#ff9800);"><i class="fas fa-star"></i></div>Pronoun & To Be</div>
+                        <div class="lp-tag t3"><div class="ti" style="background:linear-gradient(135deg,#e91e63,#9c27b0);"><i class="fas fa-comments"></i></div>Percaya Diri</div>
+                    </div>
+                </div>
+            </section>
+            <section class="lp-ov" id="lpOverview">
+                <div class="lp-sh">
+                    <div class="lp-badge"><i class="fas fa-compass"></i> Gambaran Materi</div>
+                    <h2>Apa Saja yang Akan Kamu Pelajari?</h2>
+                    <p>Bahan ajar ini dirancang secara sistematis agar kamu bisa memahami dan mempraktikkan self introduction secara bertahap.</p>
+                </div>
+                <div class="lp-ov-grid">
+                    <div class="lp-ov-card"><div class="oi"><i class="fas fa-brain"></i></div><h3>Apersepsi</h3><p>Mengaitkan pengalaman sehari-hari dengan materi perkenalan diri melalui skenario interaktif dan kuis pemantik.</p></div>
+                    <div class="lp-ov-card"><div class="oi"><i class="fas fa-bullseye"></i></div><h3>Tujuan Pembelajaran</h3><p>Mengetahui target kompetensi yang harus dicapai setelah mengikuti seluruh rangkaian pembelajaran.</p></div>
+                    <div class="lp-ov-card"><div class="oi"><i class="fas fa-sitemap"></i></div><h3>Struktur Teks</h3><p>Memahami urutan penyusunan perkenalan diri yang baik: Greeting, Name, Personal Info, dan Closing.</p></div>
+                    <div class="lp-ov-card"><div class="oi"><i class="fas fa-spell-check"></i></div><h3>Unsur Kebahasaan</h3><p>Mengenal dan menggunakan Pronoun (I, My, You, His...) serta To Be (am, is, are) dengan tepat.</p></div>
+                    <div class="lp-ov-card"><div class="oi"><i class="fas fa-play-circle"></i></div><h3>Video Pembelajaran</h3><p>Menonton video contoh self introduction untuk memperdalam pemahaman melalui media audio-visual.</p></div>
+                    <div class="lp-ov-card"><div class="oi"><i class="fas fa-clipboard-check"></i></div><h3>Refleksi & Asesmen</h3><p>Merefleksikan pembelajaran dan mengukur pemahaman melalui 10 soal asesmen pilihan ganda.</p></div>
+                </div>
+            </section>
+            <section class="lp-path">
+                <div class="lp-sh">
+                    <div class="lp-badge"><i class="fas fa-route"></i> Alur Belajar</div>
+                    <h2>Langkah-langkah Pembelajaran</h2>
+                    <p>Ikuti alur pembelajaran berikut secara berurutan untuk hasil yang optimal.</p>
+                </div>
+                <div class="lp-steps">
+                    <div class="lp-step"><div class="sc"><i class="fas fa-brain"></i></div><h4>Apersepsi</h4><p>Pikirkan dan hubungkan pengalamanmu</p></div>
+                    <div class="lp-step"><div class="sc"><i class="fas fa-bullseye"></i></div><h4>Tujuan</h4><p>Pahami target pembelajaran</p></div>
+                    <div class="lp-step"><div class="sc"><i class="fas fa-book-open"></i></div><h4>Materi</h4><p>Pelajari teks & video materi</p></div>
+                    <div class="lp-step"><div class="sc"><i class="fas fa-pen-fancy"></i></div><h4>Refleksi</h4><p>Evaluasi pemahamanmu</p></div>
+                    <div class="lp-step"><div class="sc"><i class="fas fa-tasks"></i></div><h4>Asesmen</h4><p>Kerjakan soal evaluasi</p></div>
+                </div>
+            </section>
+                        <section class="lp-cta">
+                <div class="lp-cta-box">
+                  <img src="https://png.pngtree.com/png-clipart/20250517/original/pngtree-3d-profile-icon-png-image_21011546.png" alt="Deskripsi gambar" width="300" height="300">
+                    <h2>Profil Pengembang</h2>
+                    <p>Nama: SYUKRI, S.Pd</p>
+                    <p>UPTD BALAI LAYANAN PLATFORM TEKNOLOGI</br> DINAS PENDIDIKAN PROVINSI SULAWESI TENGAH</p>
+                </div>
+            </section>
+            <section class="lp-cta">
+                <div class="lp-cta-box">
+                    <h2>Siap Memulai Perjalanan Belajarmu?</h2>
+                    <p>Masuk ke aplikasi bahan ajar dan pelajari Self Introduction secara interaktif.</p>
+                    <button class="lp-btn-p" id="btnCtaEnter"><i class="fas fa-door-open"></i> Masuk ke Materi</button>
+                </div>
+            </section>
+            <div class="lp-footer"><strong>SMA OKE</strong> &mdash; Bahan Ajar Bahasa Inggris &middot; Kelas X Semester 1 &middot; Self Introduction</div>
+        </div>
+
+        <!-- ========== VIEW: APP ========== -->
+        <div class="view" id="viewApp">
+            <div class="app-view">
+                <!-- Home -->
+                <div class="content-section active" id="home">
+                    <div class="home-header"><div class="particles" id="particles"></div><h1>Self Introduction</h1><p>Pemaparan Jati Diri dalam Bahasa Inggris</p></div>
+                    <div class="info-grid">
+                        <div class="info-card"><i class="fas fa-user"></i><div><h3>Pengembang</h3><p>SYUKRI, S.Pd</p></div></div>
+                        <div class="info-card"><i class="fas fa-school"></i><div><h3>Sekolah</h3><p>UPTD BLPT DISDIK SULTENG</p></div></div>
+                        <div class="info-card"><i class="fas fa-book"></i><div><h3>Mata Pelajaran</h3><p>Bahasa Inggris</p></div></div>
+                        <div class="info-card"><i class="fas fa-chalkboard-teacher"></i><div><h3>Kelas/Semester</h3><p>X / 1</p></div></div>
+                        <div class="info-card"><i class="fas fa-file-alt"></i><div><h3>Materi Pokok</h3><p>Self Introduction (Pemaparan Jati Diri)</p></div></div>
+                        <div class="info-card"><i class="fas fa-clock"></i><div><h3>Alokasi Waktu</h3><p>2 x 45 Menit (1 Pertemuan)</p></div></div>
+                    </div>
+                </div>
+                <!-- Objectives -->
+                <div class="content-section" id="objectives">
+                    <h2 style="color:#4A90E2;margin-bottom:20px;"><i class="fas fa-bullseye" style="margin-right:10px;"></i>Tujuan Pembelajaran</h2>
+                    <p style="margin-bottom:20px;">Setelah mengikuti pembelajaran, peserta didik diharapkan dapat:</p>
+                    <ul class="obj-list">
+                        <li><i class="fas fa-check-circle"></i><div>Mengidentifikasi fungsi sosial, struktur teks, dan unsur kebahasaan ungkapan perkenalan diri.</div></li>
+                        <li><i class="fas fa-check-circle"></i><div>Menggunakan pronoun (I, You, He, She, My, Your, dll) dan to be (am, is, are) yang tepat.</div></li>
+                        <li><i class="fas fa-check-circle"></i><div>Memperkenalkan diri sendiri di depan kelas dengan percaya diri.</div></li>
+                    </ul>
+                    <div class="card" style="margin-top:30px;"><h3 style="color:#4A90E2;margin-bottom:15px;"><i class="fas fa-list-check" style="margin-right:8px;"></i>Indikator Pencapaian Kompetensi</h3><ul style="padding-left:20px;line-height:1.8;"><li>Peserta didik dapat mengidentifikasi 5 ungkapan perkenalan diri yang tepat dalam berbagai konteks.</li><li>Peserta didik dapat menggunakan pronoun dan to be dengan benar dalam kalimat perkenalan.</li><li>Peserta didik dapat memperkenalkan diri secara lisan dengan struktur yang benar dan percaya diri.</li></ul></div>
+                    <div class="card"><h3 style="color:#4A90E2;margin-bottom:15px;"><i class="fas fa-lightbulb" style="margin-right:8px;"></i>Peta Konsep</h3><div style="text-align:center;padding:20px 0;"><div style="display:inline-block;background:linear-gradient(135deg,#4A90E2,#50E3C2);color:#fff;padding:12px 30px;border-radius:30px;font-weight:600;font-size:1.1rem;margin-bottom:20px;">Self Introduction</div><div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:15px;"><div style="background:#e9f7fe;padding:12px 20px;border-radius:10px;border:2px solid #4A90E2;"><strong>Fungsi Sosial</strong><br><small>Membangun relasi</small></div><div style="background:#fff8e1;padding:12px 20px;border-radius:10px;border:2px solid #ffc107;"><strong>Struktur Teks</strong><br><small>Greeting → Info → Closing</small></div><div style="background:#e8f5e9;padding:12px 20px;border-radius:10px;border:2px solid #4caf50;"><strong>Unsur Kebahasaan</strong><br><small>Pronoun & To Be</small></div></div></div></div>
+                                <div class="mb-10 p-6 bg-white rounded-3xl shadow-sm border border-gray-100 text-center">
+                <h3 class="font-bold text-gray-800 mb-4">Butuh referensi tambahan?</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://drive.google.com/file/d/1uGM5gKG33DwG3agYVhHQw2jQpK7AjIL2/view?usp=sharing" target="_blank" class="flex items-center px-6 py-3 bg-blue-600 text-white rounded-2xl hover:bg-blue-700 transition shadow-md">
+                        <i class="fas fa-download mr-2"></i> Materi PDF
+                    </a>
+                </div>
+            </div>
+                </div>
+                <!-- Material -->
+                <div class="content-section" id="material">
+                    <h2 style="color:#4A90E2;margin-bottom:20px;"><i class="fas fa-book-open" style="margin-right:10px;"></i>Materi Pembelajaran: Self Introduction</h2>
+                    <div class="ap-wrap">
+                        <div class="ap-badge"><i class="fas fa-brain"></i> Apersepsi</div>
+                        <h2>Apa yang Ada di Pikiranmu?</h2>
+                        <p>Sebelum memulai, coba bayangkan situasi berikut. Pernahkah kamu mengalaminya?</p>
+                        <div class="sc-grid">
+                            <div class="sc-card" onclick="toggleSc(this)"><div class="ck"><i class="fas fa-check"></i></div><div class="sc-ico">&#x1F468;&#x200D;&#x1F3EB;</div><h4>Hari Pertama di Sekolah Baru</h4><p>Guru memintamu memperkenalkan diri di depan seluruh kelas...</p></div>
+                            <div class="sc-card" onclick="toggleSc(this)"><div class="ck"><i class="fas fa-check"></i></div><div class="sc-ico">&#x1F465;</div><h4>Bertemu Teman Baru</h4><p>Seseorang menyapamu di tempat baru. Bagaimana kamu membalasnya?</p></div>
+                            <div class="sc-card" onclick="toggleSc(this)"><div class="ck"><i class="fas fa-check"></i></div><div class="sc-ico">&#x1F3AF;</div><h4>Lomba atau Wawancara</h4><p>Kamu diminta memperkenalkan diri dalam bahasa Inggris di depan juri...</p></div>
+                            <div class="sc-card" onclick="toggleSc(this)"><div class="ck"><i class="fas fa-check"></i></div><div class="sc-ico">&#x1F4DA;</div><h4>Kelas Bahasa Inggris</h4><p>"Can you introduce yourself?" — kamu bingung harus bilang apa...</p></div>
+                        </div>
+                        <div class="ap-qbox"><h4><i class="fas fa-comment-dots"></i> Pertanyaan Refleksi</h4><p style="margin-bottom:12px;opacity:.9;">Bagaimana perasaanmu saat diminta memperkenalkan diri? Apa yang biasanya kamu katakan?</p><textarea class="ap-ta" id="apRef" placeholder="Tuliskan jawabanmu..."></textarea></div>
+                        <div class="ap-qbox"><h4><i class="fas fa-lightbulb"></i> Coba Tebak!</h4><p style="margin-bottom:14px;opacity:.9;">Manakah kalimat perkenalan yang <strong>benar</strong>?</p>
+                            <div class="ap-qopt" onclick="selQ(this,'a')" id="aq_a"><div class="qr"></div><span>a. "Me name are Budi."</span></div>
+                            <div class="ap-qopt" onclick="selQ(this,'b')" id="aq_b"><div class="qr"></div><span>b. "My name is Budi."</span></div>
+                            <div class="ap-qopt" onclick="selQ(this,'c')" id="aq_c"><div class="qr"></div><span>c. "I name is Budi."</span></div>
+                            <div class="ap-qopt" onclick="selQ(this,'d')" id="aq_d"><div class="qr"></div><span>d. "Mine name am Budi."</span></div>
+                            <button class="ap-btn" onclick="chkQuiz()" style="margin-top:14px;"><i class="fas fa-check-circle"></i> Periksa Jawaban</button>
+                        </div>
+                        <button class="ap-btn" onclick="revMat()" id="btnRevMat" style="margin-top:5px;"><i class="fas fa-rocket"></i> Mulai Pelajari Materi</button>
+                        <div class="ap-rev" id="apRev">
+                            <h4><i class="fas fa-star"></i> Tentang Materi yang Akan Kita Pelajari</h4>
+                            <p>Kita akan mempelajari <strong>Self Introduction</strong> dalam bahasa Inggris. Kamu akan belajar:</p>
+                            <ul style="padding-left:20px;margin-top:10px;line-height:2;"><li>Cara menyapa dan memulai perkenalan</li><li>Struktur urutan perkenalan diri yang tepat</li><li>Menggunakan pronoun (<em>I, My, You, Your</em>)</li><li>Menggunakan <em>to be</em> (<em>am, is, are</em>) dengan benar</li><li>Berlatih memperkenalkan diri percaya diri</li></ul>
+                            <p style="margin-top:12px;">Setelah ini, kamu mampu memperkenalkan diri secara lancar dalam bahasa Inggris!</p>
+                        </div>
+                        <div class="ap-div" id="apDiv" style="display:none;"><span><i class="fas fa-arrow-down"></i> MATERI PEMBELAJARAN <i class="fas fa-arrow-down"></i></span></div>
+                    </div>
+                    <div class="mat-sec"><h3>A. Pengertian Self Introduction</h3><div class="mat-content"><p>Self Introduction atau perkenalan diri adalah kegiatan menyampaikan informasi tentang diri sendiri kepada orang lain. Keterampilan dasar ini penting dikuasai karena sering digunakan dalam berbagai situasi sosial, akademik, dan profesional.</p><img src="https://cdn-web.ruangguru.com/landing-pages/assets/hs/Perkenalan%20diri%20dalam%20bahasa%20Inggris.jpg" alt="Self Introduction" class="mat-img"><div class="hl-box"><strong><i class="fas fa-info-circle" style="margin-right:5px;"></i> Fungsi Sosial:</strong> Membangun hubungan sosial, memulai percakapan, dan memberikan informasi dasar tentang diri sendiri kepada orang baru.</div></div></div>
+                    <div class="mat-sec"><h3>B. Struktur Teks Self Introduction</h3><div class="mat-content"><p>Perkenalan diri yang baik mengandung struktur berikut:</p><img src="https://cdn-web.ruangguru.com/landing-pages/assets/hs/Tips%20perkenalan%20diri%20dalam%20bahasa%20Inggris.jpg" alt="Struktur" class="mat-img"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:15px 0;"><div class="card" style="text-align:center;border-top:4px solid #4A90E2;"><div style="font-size:2.5rem;margin-bottom:10px;">&#x1F44B;</div><h4 style="color:#4A90E2;">1. Greeting</h4><p style="font-size:.9rem;">Ungkapan pembuka</p><p style="font-size:.85rem;color:#666;margin-top:5px;"><em>Hello, Hi, Good morning</em></p></div><div class="card" style="text-align:center;border-top:4px solid #50E3C2;"><div style="font-size:2.5rem;margin-bottom:10px;">&#x1F3F7;&#xFE0F;</div><h4 style="color:#50E3C2;">2. Name</h4><p style="font-size:.9rem;">Menyebutkan nama</p><p style="font-size:.85rem;color:#666;margin-top:5px;"><em>My name is... / I am...</em></p></div><div class="card" style="text-align:center;border-top:4px solid #ffc107;"><div style="font-size:2.5rem;margin-bottom:10px;">&#x1F4CB;</div><h4 style="color:#ffc107;">3. Personal Info</h4><p style="font-size:.9rem;">Info pribadi tambahan</p><p style="font-size:.85rem;color:#666;margin-top:5px;"><em>Asal, umur, hobi</em></p></div><div class="card" style="text-align:center;border-top:4px solid #4caf50;"><div style="font-size:2.5rem;margin-bottom:10px;">&#x1F91D;</div><h4 style="color:#4caf50;">4. Closing</h4><p style="font-size:.9rem;">Ungkapan penutup</p><p style="font-size:.85rem;color:#666;margin-top:5px;"><em>Nice to meet you</em></p></div></div></div></div>
+                    <div class="mat-sec"><h3>C. Unsur Kebahasaan</h3><div class="mat-content"><div class="hl-box"><strong><i class="fas fa-user" style="margin-right:5px;"></i> 1. Pronoun</strong><table class="gt" style="margin-top:10px;"><thead><tr><th>Subject Pronoun</th><th>Possessive Adjective</th><th>Arti</th></tr></thead><tbody><tr><td>I</td><td>My</td><td>Saya</td></tr><tr><td>You</td><td>Your</td><td>Kamu/Anda</td></tr><tr><td>He</td><td>His</td><td>Dia (laki-laki)</td></tr><tr><td>She</td><td>Her</td><td>Dia (perempuan)</td></tr><tr><td>It</td><td>Its</td><td>Ini/Itu (benda)</td></tr><tr><td>We</td><td>Our</td><td>Kami/Kita</td></tr><tr><td>They</td><td>Their</td><td>Mereka</td></tr></tbody></table></div><div class="gn-box"><strong><i class="fas fa-link" style="margin-right:5px;"></i> 2. To Be (am, is, are)</strong><table class="gt" style="margin-top:10px;"><thead><tr><th>Subject</th><th>To Be</th><th>Contraction</th><th>Contoh</th></tr></thead><tbody><tr><td>I</td><td>am</td><td>I'm</td><td>I'm a student</td></tr><tr><td>You</td><td>are</td><td>You're</td><td>You're my friend</td></tr><tr><td>He/She/It</td><td>is</td><td>He's/She's/It's</td><td>She's a teacher</td></tr><tr><td>We/They</td><td>are</td><td>We're/They're</td><td>They're students</td></tr></tbody></table></div><div class="ex-box"><strong><i class="fas fa-star" style="margin-right:5px;"></i> Contoh:</strong><ul style="padding-left:20px;margin-top:10px;line-height:2;"><li><strong>I am</strong> a student. → <em>Saya seorang pelajar.</em></li><li><strong>My name</strong> is Rina. → <em>Nama saya Rina.</em></li><li><strong>I'm</strong> from Jakarta. → <em>Saya dari Jakarta.</em></li><li><strong>My hobby</strong> is reading. → <em>Hobi saya membaca.</em></li></ul></div></div></div>
+                    <div class="mat-sec"><h3>D. Ungkapan dalam Self Introduction</h3><div class="mat-content"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:15px;"><div class="card" style="border-left:4px solid #4A90E2;"><h4 style="color:#4A90E2;margin-bottom:10px;"><i class="fas fa-hand-sparkles" style="margin-right:5px;"></i> Greeting</h4><ul style="padding-left:20px;line-height:2;"><li>Hello!</li><li>Hi everyone!</li><li>Good morning, class.</li></ul></div><div class="card" style="border-left:4px solid #50E3C2;"><h4 style="color:#50E3C2;margin-bottom:10px;"><i class="fas fa-id-card" style="margin-right:5px;"></i> Stating Name</h4><ul style="padding-left:20px;line-height:2;"><li>My name is...</li><li>I am...</li><li>You can call me...</li></ul></div><div class="card" style="border-left:4px solid #ffc107;"><h4 style="color:#ffc107;margin-bottom:10px;"><i class="fas fa-map-marker-alt" style="margin-right:5px;"></i> Stating Origin</h4><ul style="padding-left:20px;line-height:2;"><li>I am from...</li><li>I come from...</li><li>I live in...</li></ul></div><div class="card" style="border-left:4px solid #4caf50;"><h4 style="color:#4caf50;margin-bottom:10px;"><i class="fas fa-heart" style="margin-right:5px;"></i> Stating Hobby</h4><ul style="padding-left:20px;line-height:2;"><li>My hobby is...</li><li>I like / I love...</li><li>I enjoy...</li></ul></div><div class="card" style="border-left:4px solid #e91e63;"><h4 style="color:#e91e63;margin-bottom:10px;"><i class="fas fa-handshake" style="margin-right:5px;"></i> Closing</h4><ul style="padding-left:20px;line-height:2;"><li>Nice to meet you.</li><li>Glad to meet you.</li><li>Thank you.</li></ul></div></div></div></div>
+                    <div class="mat-sec"><h3>E. Contoh Self Introduction Lengkap</h3><div class="mat-content"><div class="card" style="border-left:5px solid #4A90E2;position:relative;"><span style="position:absolute;top:-12px;left:15px;background:#4A90E2;color:#fff;padding:2px 15px;border-radius:5px;font-size:.8rem;font-weight:600;">FORMAL</span><p style="margin-top:8px;">Good morning, everyone. <strong>My name is Ahmad Fauzi.</strong> <strong>I am</strong> 16 years old. <strong>I am</strong> from Bandung, West Java. <strong>I am</strong> a student at SMA OKE. <strong>My hobby</strong> is playing football. <strong>Nice to meet</strong> you all. Thank you.</p><div style="margin-top:10px;padding:10px;background:#f8f9fa;border-radius:8px;font-size:.9rem;"><strong>Terjemahan:</strong> Selamat pagi, semuanya. Nama saya Ahmad Fauzi. Saya berusia 16 tahun. Saya dari Bandung. Saya seorang pelajar di SMA OKE. Hobi saya bermain sepak bola. Senang bertemu kalian semua. Terima kasih.</div></div><div class="card" style="border-left:5px solid #50E3C2;position:relative;"><span style="position:absolute;top:-12px;left:15px;background:#50E3C2;color:#fff;padding:2px 15px;border-radius:5px;font-size:.8rem;font-weight:600;">INFORMAL</span><p style="margin-top:8px;">Hi! <strong>I'm Dina.</strong> <strong>I'm</strong> 15 years old and <strong>I'm</strong> from Jakarta. <strong>I'm</strong> a new student here. <strong>I love</strong> listening to music and <strong>I like</strong> watching movies. <strong>Nice to meet</strong> you!</p><div style="margin-top:10px;padding:10px;background:#f8f9fa;border-radius:8px;font-size:.9rem;"><strong>Terjemahan:</strong> Hai! Saya Dina. Saya berusia 15 tahun dari Jakarta. Saya murid baru di sini. Saya suka musik dan menonton film. Senang bertemu kamu!</div></div><img src="https://www.wikihow.com/images/thumb/b/b6/Nice-to-Meet-You-Too-Step-1-Version-2.jpg/v4-728px-Nice-to-Meet-You-Too-Step-1-Version-2.jpg.webp" alt="Contoh" class="mat-img"></div></div>
+                    <div class="mat-sec"><h3>F. Video Pembelajaran</h3><div class="mat-content"><p>Perhatikan video berikut untuk memahami lebih lanjut:</p><div class="vid-t"><i class="fab fa-youtube"></i><span>Video 1: How to Introduce Yourself in English</span></div><div class="vid-c"><iframe width="560" height="315" src="https://www.youtube.com/embed/hCon8Uq_Bas?si=APdbt6sYqNIr8UiR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="vid-t"><i class="fab fa-youtube"></i><span>Video 2: Self Introduction for Students</span></div><div class="vid-c"><iframe width="560" height="315" src="https://www.youtube.com/embed/fNaNDZFVhsg?si=Q-sfZMug5JyF79Xy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="hl-box" style="margin-top:20px;"><strong><i class="fas fa-lightbulb" style="margin-right:5px;"></i> Tips Percaya Diri:</strong><ul style="padding-left:20px;margin-top:10px;line-height:2;"><li>Berlatih di depan cermin</li><li>Jaga kontak mata</li><li>Gunakan intonasi jelas</li><li>Jangan bicara terlalu cepat</li><li>Tersenyum dan tunjukkan antusiasme</li><li>Persiapkan sebelumnya</li></ul></div></div></div>
+                </div>
+                <!-- Reflection -->
+                <div class="content-section" id="reflection">
+                    <h2 style="color:#4A90E2;margin-bottom:20px;"><i class="fas fa-clipboard-check" style="margin-right:10px;"></i>Refleksi Pembelajaran</h2>
+                    <p style="margin-bottom:20px;">Jawablah pertanyaan berikut untuk merefleksikan pemahaman Anda:</p>
+                    <div class="ref-card">
+                        <div class="ref-q"><h4><span class="qn">1</span> Apa yang sudah Anda pelajari tentang Self Introduction hari ini?</h4><textarea class="ref-input" placeholder="Tuliskan pemahaman Anda..." id="ref1"></textarea></div>
+                        <div class="ref-q"><h4><span class="qn">2</span> Bagian mana yang paling Anda pahami? Mengapa?</h4><textarea class="ref-input" placeholder="Tuliskan bagian yang paling Anda pahami..." id="ref2"></textarea></div>
+                        <div class="ref-q"><h4><span class="qn">3</span> Bagian mana yang masih membingungkan?</h4><textarea class="ref-input" placeholder="Tuliskan bagian yang membingungkan..." id="ref3"></textarea></div>
+                        <div class="ref-q"><h4><span class="qn">4</span> Bagaimana menerapkan Self Introduction di kehidupan sehari-hari?</h4><textarea class="ref-input" placeholder="Tuliskan rencana penerapan..." id="ref4"></textarea></div>
+                        <div class="ref-q"><h4><span class="qn">5</span> Kesulitan apa yang Anda alami? Bagaimana mengatasinya?</h4><textarea class="ref-input" placeholder="Tuliskan kesulitan dan cara mengatasinya..." id="ref5"></textarea></div>
+                        <button class="sbtn" id="saveRef"><i class="fas fa-save" style="margin-right:5px;"></i>Simpan Refleksi</button>
+                    </div>
+                </div>
+                <!-- Assessment -->
+                <div class="content-section" id="assessment">
+                    <h2 style="color:#4A90E2;margin-bottom:20px;"><i class="fas fa-tasks" style="margin-right:10px;"></i>Asesmen: Self Introduction</h2>
+                    <p style="margin-bottom:20px;">Pilihlah satu jawaban yang paling tepat:</p>
+                    <div class="asq"><div class="qt"><span class="qn">1</span>Which is the correct way to introduce yourself?</div><div class="opts"><div class="opt"><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">a. Me name is Rina.</label></div><div class="opt"><input type="radio" name="q1" value="b" id="q1b"><label for="q1b">b. My name is Rina.</label></div><div class="opt"><input type="radio" name="q1" value="c" id="q1c"><label for="q1c">c. I name is Rina.</label></div><div class="opt"><input type="radio" name="q1" value="d" id="q1d"><label for="q1d">d. Mine name is Rina.</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">2</span>Fill in the blank: "I _____ from Jakarta."</div><div class="opts"><div class="opt"><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">a. is</label></div><div class="opt"><input type="radio" name="q2" value="b" id="q2b"><label for="q2b">b. are</label></div><div class="opt"><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">c. am</label></div><div class="opt"><input type="radio" name="q2" value="d" id="q2d"><label for="q2d">d. be</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">3</span>"_____ hobby is reading books."</div><div class="opts"><div class="opt"><input type="radio" name="q3" value="a" id="q3a"><label for="q3a">a. I</label></div><div class="opt"><input type="radio" name="q3" value="b" id="q3b"><label for="q3b">b. Me</label></div><div class="opt"><input type="radio" name="q3" value="c" id="q3c"><label for="q3c">c. My</label></div><div class="opt"><input type="radio" name="q3" value="d" id="q3d"><label for="q3d">d. Mine</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">4</span>Which is NOT part of a good self introduction?</div><div class="opts"><div class="opt"><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">a. Greeting</label></div><div class="opt"><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">b. Personal information</label></div><div class="opt"><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">c. Controversial arguments</label></div><div class="opt"><input type="radio" name="q4" value="d" id="q4d"><label for="q4d">d. Closing</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">5</span>Correct contraction of "I am"?</div><div class="opts"><div class="opt"><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">a. I'm</label></div><div class="opt"><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">b. I'am</label></div><div class="opt"><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">c. Im</label></div><div class="opt"><input type="radio" name="q5" value="d" id="q5d"><label for="q5d">d. I'me</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">6</span>"She _____ a teacher at our school."</div><div class="opts"><div class="opt"><input type="radio" name="q6" value="a" id="q6a"><label for="q6a">a. am</label></div><div class="opt"><input type="radio" name="q6" value="b" id="q6b"><label for="q6b">b. is</label></div><div class="opt"><input type="radio" name="q6" value="c" id="q6c"><label for="q6c">c. are</label></div><div class="opt"><input type="radio" name="q6" value="d" id="q6d"><label for="q6d">d. be</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">7</span>Formal greeting?</div><div class="opts"><div class="opt"><input type="radio" name="q7" value="a" id="q7a"><label for="q7a">a. Hey!</label></div><div class="opt"><input type="radio" name="q7" value="b" id="q7b"><label for="q7b">b. What's up?</label></div><div class="opt"><input type="radio" name="q7" value="c" id="q7c"><label for="q7c">c. Good morning, everyone.</label></div><div class="opt"><input type="radio" name="q7" value="d" id="q7d"><label for="q7d">d. Yo!</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">8</span>Grammatically correct?</div><div class="opts"><div class="opt"><input type="radio" name="q8" value="a" id="q8a"><label for="q8a">a. They am students.</label></div><div class="opt"><input type="radio" name="q8" value="b" id="q8b"><label for="q8b">b. They is students.</label></div><div class="opt"><input type="radio" name="q8" value="c" id="q8c"><label for="q8c">c. They are students.</label></div><div class="opt"><input type="radio" name="q8" value="d" id="q8d"><label for="q8d">d. They be students.</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">9</span>Good closing?</div><div class="opts"><div class="opt"><input type="radio" name="q9" value="a" id="q9a"><label for="q9a">a. Nice to meet you.</label></div><div class="opt"><input type="radio" name="q9" value="b" id="q9b"><label for="q9b">b. See you later.</label></div><div class="opt"><input type="radio" name="q9" value="c" id="q9c"><label for="q9c">c. What's your name?</label></div><div class="opt"><input type="radio" name="q9" value="d" id="q9d"><label for="q9d">d. I don't know.</label></div></div></div>
+                    <div class="asq"><div class="qt"><span class="qn">10</span>"This is my friend. _____ name is Budi."</div><div class="opts"><div class="opt"><input type="radio" name="q10" value="a" id="q10a"><label for="q10a">a. He</label></div><div class="opt"><input type="radio" name="q10" value="b" id="q10b"><label for="q10b">b. Him</label></div><div class="opt"><input type="radio" name="q10" value="c" id="q10c"><label for="q10c">c. His</label></div><div class="opt"><input type="radio" name="q10" value="d" id="q10d"><label for="q10d">d. He's</label></div></div></div>
+                    <button class="sbtn" id="submitAs"><i class="fas fa-paper-plane" style="margin-right:5px;"></i>Kirim Jawaban</button>
+                    <div class="rbox" id="asResult"><h3><i class="fas fa-chart-bar" style="margin-right:5px;"></i>Hasil Asesmen</h3><div class="rscore" id="asScore">0/10</div><p id="asFb"></p><button class="sbtn" id="retryBtn" style="margin-top:15px;background:linear-gradient(135deg,#4A90E2,#50E3C2);"><i class="fas fa-redo" style="margin-right:5px;"></i>Coba Lagi</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+    <script>
+        /* ===== ELEMEN ===== */
+        const viewLanding = document.getElementById('viewLanding');
+        const viewApp = document.getElementById('viewApp');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const sections = document.querySelectorAll('.content-section');
+        const sidebar = document.getElementById('sidebar');
+        const overlayEl = document.getElementById('overlay');
+
+        /* ===== NAVIGASI INTI ===== */
+        function go(id) {
+            // Update sidebar active
+            menuItems.forEach(m => m.classList.remove('active'));
+            const mi = document.querySelector('.menu-item[data-section="' + id + '"]');
+            if (mi) mi.classList.add('active');
+
+            // Sembunyikan semua view
+            viewLanding.classList.remove('active');
+            viewApp.classList.remove('active');
+            sections.forEach(s => s.classList.remove('active'));
+
+            if (id === 'landing') {
+                // Tampilkan landing page
+                viewLanding.classList.add('active');
+                window.scrollTo(0, 0);
+            } else {
+                // Tampilkan app view + section tertentu
+                viewApp.classList.add('active');
+                const sec = document.getElementById(id);
+                if (sec) sec.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // Tutup sidebar mobile
+            sidebar.classList.remove('open');
+            overlayEl.classList.remove('show');
+        }
+
+        // Event: klik menu sidebar
+        menuItems.forEach(m => {
+            m.addEventListener('click', function () {
+                go(this.getAttribute('data-section'));
+            });
+        });
+
+        // Event: tombol di landing page
+        document.getElementById('btnStartLearn').addEventListener('click', function () { go('material'); });
+        document.getElementById('btnCtaEnter').addEventListener('click', function () { go('material'); });
+        document.getElementById('btnSeeOverview').addEventListener('click', function () {
+            document.getElementById('lpOverview').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+            overlayEl.classList.toggle('show');
+        });
+        overlayEl.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+            overlayEl.classList.remove('show');
+        });
+
+        /* ===== PARTIKEL ===== */
+        (function () {
+            const c = document.getElementById('particles');
+            if (!c) return;
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'ptc';
+                const s = Math.random() * 20 + 5;
+                p.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%;animation-delay:' + (Math.random()*10) + 's;animation-duration:' + (Math.random()*10+10) + 's;';
+                c.appendChild(p);
+            }
+        })();
+
+        /* ===== TOAST ===== */
+        function toast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.add('show');
+            setTimeout(function () { t.classList.remove('show'); }, 3000);
+        }
+
+        /* ===== APRESIASI ===== */
+        function toggleSc(el) { el.classList.toggle('sel'); }
+
+        var selQVal = null;
+        function selQ(el, v) {
+            if (selQVal) return;
+            document.querySelectorAll('.ap-qopt').forEach(o => o.classList.remove('sel'));
+            el.classList.add('sel');
+            selQVal = v;
+        }
+
+        function chkQuiz() {
+            if (!selQVal) { toast('Pilih salah satu jawaban terlebih dahulu!'); return; }
+            document.querySelectorAll('.ap-qopt').forEach(o => o.style.pointerEvents = 'none');
+            if (selQVal === 'b') {
+                document.getElementById('aq_b').classList.add('qc');
+                toast('Benar! "My name is Budi." kalimat perkenalan yang tepat.');
+            } else {
+                document.getElementById('aq_' + selQVal).classList.add('qw');
+                document.getElementById('aq_b').classList.add('qc');
+                toast('Belum tepat. Jawaban benar: b. "My name is Budi."');
+            }
+        }
+
+        function revMat() {
+            document.getElementById('apRev').classList.add('show');
+            document.getElementById('apDiv').style.display = 'flex';
+            document.getElementById('btnRevMat').style.display = 'none';
+            setTimeout(function () { document.getElementById('apRev').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+        }
+
+        /* ===== REFLEKSI ===== */
+        document.getElementById('saveRef').addEventListener('click', function () {
+            var refs = [], ok = true;
+            for (var i = 1; i <= 5; i++) {
+                var v = document.getElementById('ref' + i).value.trim();
+                if (!v) ok = false;
+                refs.push(v);
+            }
+            if (!ok) { toast('Harap isi semua pertanyaan refleksi!'); return; }
+            localStorage.setItem('sRef', JSON.stringify(refs));
+            toast('Refleksi berhasil disimpan!');
+        });
+
+        // Muat refleksi tersimpan
+        var sr = localStorage.getItem('sRef');
+        if (sr) { JSON.parse(sr).forEach(function (v, i) { var e = document.getElementById('ref' + (i + 1)); if (e) e.value = v; }); }
+
+        /* ===== ASESMEN ===== */
+        var ans = { q1:'b', q2:'c', q3:'c', q4:'c', q5:'a', q6:'b', q7:'c', q8:'c', q9:'a', q10:'c' };
+
+        document.getElementById('submitAs').addEventListener('click', function () {
+            var score = 0, ok = true;
+            document.querySelectorAll('.opt').forEach(o => o.classList.remove('correct', 'wrong', 'correct-answer'));
+            for (var i = 1; i <= 10; i++) {
+                var sel = document.querySelector('input[name="q' + i + '"]:checked');
+                if (!sel) { ok = false; continue; }
+                var d = sel.closest('.opt');
+                if (sel.value === ans['q' + i]) { score++; d.classList.add('correct'); }
+                else {
+                    d.classList.add('wrong');
+                    var c = document.querySelector('input[name="q' + i + '"][value="' + ans['q' + i] + '"]');
+                    if (c) c.closest('.opt').classList.add('correct-answer');
+                }
+            }
+            if (!ok) { toast('Harap jawab semua pertanyaan!'); return; }
+            document.getElementById('asScore').textContent = score + '/10';
+            var fb = score === 10 ? 'Sempurna! Anda menguasai materi sangat baik!' : score >= 7 ? 'Bagus! Anda memahami sebagian besar materi.' : score >= 4 ? 'Cukup baik. Pelajari kembali beberapa bagian.' : 'Pelajari kembali materi secara keseluruhan. Semangat!';
+            document.getElementById('asFb').textContent = fb;
+            document.getElementById('asResult').style.display = 'block';
+            document.querySelectorAll('input[type="radio"]').forEach(function (r) { r.disabled = true; });
+            document.getElementById('asResult').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', function () {
+            document.querySelectorAll('input[type="radio"]').forEach(function (r) { r.disabled = false; r.checked = false; });
+            document.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('correct', 'wrong', 'correct-answer'); });
+            document.getElementById('asResult').style.display = 'none';
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
